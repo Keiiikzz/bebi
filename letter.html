@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>untoldcoding</title>
+
+    <link href="https://fonts.googleapis.com/css?family=VT323" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+
+    <!-- 💙 LOVE LETTER -->
+    <div class="textCont">
+      <img src="image/capybara.png" class="capybara" />
+    </div>
+
+    <!-- 🎵 MUSIC -->
+    <div class="song">
+      <div class="title">       </div>
+      <div class="pause" onclick="togglePlay()">🔇</div>
+
+      <div class="player">
+        <audio class="audio" src="song.mp3" autoplay loop></audio>
+      </div>
+    </div>
+
+    <!-- 👣 FOOTER -->
+    <footer>
+      <p>Made by your bebi ❤️</p>
+    </footer>
+
+    <!-- JS FILE -->
+    <script src="untoldcoding.js"></script>
+
+    <!-- AUDIO TOGGLE SCRIPT -->
+    <script>
+      var pause = document.querySelector(".pause");
+      var audio = document.querySelector(".audio");
+
+      function togglePlay() {
+        if (audio.paused) {
+          audio.play();
+          pause.innerHTML = "🔊";
+        } else {
+          audio.pause();
+          pause.innerHTML = "🔇";
+          pause.style.color = "#848484";
+        }
+      }
+    </script>
+
+  </body>
+</html>

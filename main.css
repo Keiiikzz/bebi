@@ -1,0 +1,242 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background-color: #ffc765;
+  overflow: hidden;
+  padding: 20px;
+
+  position: relative;
+}
+
+/* CARD */
+#card {
+  position: relative;
+  width: 0;
+  height: 0;
+  border-top: 80px solid #63c2e2;
+  border-right: 140px solid #c1e1ec;
+  border-bottom: 80px solid #63c2e2;
+  border-left: 140px solid #c1e1ec;
+  box-shadow: 10px 10px 10px #f7b23c;
+
+  z-index: 2;
+}
+
+/* HEART BASE */
+.heart,
+.heart1,
+.heart2,
+.heart3,
+.heart4 {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background-color: #ff1414;
+  transform: rotate(45deg);
+}
+
+.heart::before,
+.heart::after,
+.heart1::before,
+.heart1::after,
+.heart2::before,
+.heart2::after,
+.heart3::before,
+.heart3::after,
+.heart4::before,
+.heart4::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background-color: #ff1414;
+  border-radius: 50%;
+}
+
+.heart::before,
+.heart1::before,
+.heart2::before,
+.heart3::before,
+.heart4::before {
+  top: -15px;
+}
+
+.heart::after,
+.heart1::after,
+.heart2::after,
+.heart3::after,
+.heart4::after {
+  left: -15px;
+}
+
+/* MAIN HEART */
+.heart {
+  top: -15px;
+  left: -15px;
+  animation: heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat {
+  0% {
+    transform: rotate(45deg) scale(1);
+  }
+  30% {
+    transform: rotate(45deg) scale(1.3);
+  }
+  50% {
+    transform: rotate(45deg) scale(1.1);
+  }
+  70% {
+    transform: rotate(45deg) scale(1.3);
+  }
+  100% {
+    transform: rotate(45deg) scale(1);
+  }
+}
+
+/* FLOATING HEARTS */
+.heart1 {
+  left: -15px;
+  top: -40px;
+  animation: float1 3s infinite;
+}
+
+.heart2 {
+  left: -15px;
+  top: -40px;
+  animation: float2 4s infinite;
+}
+
+.heart3 {
+  left: -15px;
+  top: -40px;
+  animation: float3 2.5s infinite;
+}
+
+.heart4 {
+  left: -15px;
+  top: -40px;
+  animation: float4 3.5s infinite;
+}
+
+@keyframes float1 {
+  from {
+    transform: translateY(0) rotate(45deg) scale(0.5);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-200px) translateX(20px) rotate(45deg) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes float2 {
+  from {
+    transform: translateY(0) translateX(0) rotate(45deg) scale(0.5);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-250px) translateX(-30px) rotate(45deg) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes float3 {
+  from {
+    transform: translateY(0) rotate(45deg) scale(0.5);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-230px) translateX(40px) rotate(45deg) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes float4 {
+  from {
+    transform: translateY(0) rotate(45deg) scale(0.5);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-280px) translateX(-40px) rotate(45deg) scale(1);
+    opacity: 0;
+  }
+}
+
+/* TEXT */
+.text {
+  text-align: center;
+  margin-top: 60px;
+  padding: 0 15px;
+  z-index: 2;
+}
+
+.text h1 {
+  font-size: clamp(1.5rem, 5vw, 3rem);
+  color: #292727;
+}
+
+.text p {
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  color: #292727;
+  margin-top: 10px;
+}
+
+/* 💕 COUPLE IMAGE */
+.couple-container {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.couple-img {
+  width: clamp(90px, 18vw, 160px);
+  height: auto;
+  display: block;
+
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.15));
+
+  animation: coupleFloat 4s ease-in-out infinite;
+}
+
+@keyframes coupleFloat {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  #card {
+    border-top: 60px solid #63c2e2;
+    border-right: 100px solid #c1e1ec;
+    border-bottom: 60px solid #63c2e2;
+    border-left: 100px solid #c1e1ec;
+  }
+
+  .text {
+    margin-top: 40px;
+  }
+
+  .couple-img {
+    width: 95px;
+  }
+}
